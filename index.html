@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Abdul Climatisation Auto</title>
+<meta name="description" content="Réparation et entretien de climatiseurs automobiles — Abdul Climatisation Auto, Ancien Piste VDN Mermoz"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --noir:    #12100e;
+  --brun:    #1e1a17;
+  --or:      #d4832a;
+  --or2:     #b86a18;
+  --or3:     #f0a84e;
+  --creme:   #f7f3ec;
+  --blanc:   #fffdf9;
+  --gris:    #8a7d70;
+  --card:    #ffffff;
+  --r:       13px;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Karla',sans-serif;
+  background:var(--blanc);
+  color:var(--noir);
+  overflow-x:hidden;
+}
+
+/* ─── HEADER ─── */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:var(--noir);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 6%;height:66px;
+  border-bottom:1px solid rgba(212,131,42,.2);
+}
+
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;color:#fff;
+  text-decoration:none;line-height:1.2;
+}
+.logo em{
+  display:block;font-style:normal;
+  font-family:'Karla',sans-serif;
+  font-size:.6rem;font-weight:400;
+  color:var(--or3);letter-spacing:.2em;
+  text-transform:uppercase;margin-top:2px;
+}
+
+nav ul{list-style:none;display:flex;gap:2rem}
+nav a{
+  color:#bbb;text-decoration:none;
+  font-size:.88rem;font-weight:400;
+  transition:color .2s;
+}
+nav a:hover{color:var(--or3)}
+
+.nav-tel{
+  background:var(--or);color:#fff;
+  padding:9px 20px;border-radius:7px;
+  font-weight:600;font-size:.88rem;
+  cursor:pointer;border:none;
+  font-family:'Karla',sans-serif;
+  transition:background .2s;
+  white-space:nowrap;
+}
+.nav-tel:hover{background:var(--or2)}
+
+.burger{
+  display:none;flex-direction:column;
+  gap:5px;cursor:pointer;background:none;border:none;
+}
+.burger span{width:24px;height:2px;background:#fff;border-radius:2px;display:block}
+
+.mob{
+  display:none;position:fixed;
+  top:66px;left:0;right:0;
+  background:var(--brun);
+  padding:1.5rem 6%;
+  flex-direction:column;gap:.8rem;
+  z-index:99;
+  border-bottom:1px solid rgba(212,131,42,.15);
+}
+.mob.on{display:flex}
+.mob a{
+  color:#ddd;text-decoration:none;
+  font-size:1rem;padding:9px 0;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.mob-tel{
+  color:var(--or3)!important;
+  font-weight:600;border:none!important;
+  cursor:pointer;background:none;
+  font-family:'Karla',sans-serif;
+  font-size:1rem;text-align:left;
+  padding:9px 0!important;
+}
+
+/* ─── MODALE ─── */
+.overlay{
+  display:none;position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,.65);
+  align-items:center;justify-content:center;
+}
+.overlay.on{display:flex}
+
+.modale{
+  background:var(--brun);
+  border:1px solid rgba(212,131,42,.3);
+  border-radius:16px;
+  padding:2.5rem 2.8rem;
+  text-align:center;max-width:360px;width:90%;
+  animation:pop .25s ease;
+}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+
+.modale-ico{font-size:2.8rem;margin-bottom:.8rem}
+.modale h3{font-family:'Playfair Display',serif;color:#fff;font-size:1.3rem;margin-bottom:.4rem}
+.modale p{color:#8a7d70;font-size:.88rem;margin-bottom:1.5rem}
+
+.modale-num{
+  display:block;
+  font-family:'Playfair Display',serif;
+  font-size:2rem;font-weight:700;
+  color:var(--or3);
+  text-decoration:none;
+  letter-spacing:.05em;
+  margin-bottom:1.5rem;
+  transition:color .2s;
+}
+.modale-num:hover{color:#fff}
+
+.modale-close{
+  background:rgba(255,255,255,.08);
+  color:#aaa;border:1px solid rgba(255,255,255,.1);
+  border-radius:7px;padding:10px 24px;
+  cursor:pointer;font-family:'Karla',sans-serif;
+  font-size:.9rem;transition:background .2s;
+}
+.modale-close:hover{background:rgba(255,255,255,.15)}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;
+  background:var(--noir);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:110px 6% 70px;
+  gap:4rem;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;
+  top:-10%;right:-5%;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(212,131,42,.13) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;
+  bottom:-20%;left:-10%;
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(212,131,42,.07) 0%,transparent 65%);
+  pointer-events:none;
+}
+
+.hero-txt{position:relative;z-index:1}
+
+.hero-tag{
+  display:inline-block;
+  background:rgba(212,131,42,.15);
+  color:var(--or3);
+  font-size:.72rem;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;
+  padding:5px 14px;border-radius:4px;
+  margin-bottom:1.6rem;
+  border:1px solid rgba(212,131,42,.3);
+}
+
+.hero-txt h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.2rem,4.5vw,3.7rem);
+  color:#fff;line-height:1.13;
+  margin-bottom:1.4rem;
+}
+.hero-txt h1 span{color:var(--or3)}
+
+.hero-txt p{
+  color:#7a7060;font-size:1.05rem;
+  line-height:1.78;max-width:450px;
+  margin-bottom:2.5rem;
+}
+
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+
+.btn-or{
+  background:var(--or);color:#fff;
+  padding:13px 26px;border-radius:8px;
+  font-weight:600;font-size:.95rem;
+  border:none;cursor:pointer;
+  font-family:'Karla',sans-serif;
+  transition:background .2s,transform .2s;
+}
+.btn-or:hover{background:var(--or2);transform:translateY(-2px)}
+
+.btn-ghost{
+  color:#ccc;font-size:.95rem;
+  text-decoration:none;
+  border-bottom:1px solid rgba(255,255,255,.2);
+  padding-bottom:2px;
+  transition:color .2s,border-color .2s;
+}
+.btn-ghost:hover{color:var(--or3);border-color:var(--or3)}
+
+.hero-stats{display:flex;gap:2.5rem;margin-top:3rem;flex-wrap:wrap}
+.stat strong{
+  display:block;
+  font-family:'Playfair Display',serif;
+  font-size:2.1rem;color:var(--or3);
+}
+.stat span{font-size:.8rem;color:#5a5040}
+
+.hero-vis{position:relative;z-index:1}
+.hero-img-wrap{
+  width:100%;max-width:480px;
+  aspect-ratio:4/3;
+  border-radius:18px;overflow:hidden;
+  border:2px solid rgba(212,131,42,.25);
+  position:relative;
+}
+.hero-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-ph{
+  width:100%;height:100%;
+  background:#1e1a17;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:10px;color:#4a4030;
+}
+
+.badge-ouvert{
+  position:absolute;bottom:14px;left:14px;
+  background:rgba(18,16,14,.85);
+  border:1px solid rgba(212,131,42,.25);
+  border-radius:8px;padding:10px 14px;
+  display:flex;align-items:center;gap:10px;
+}
+.badge-ouvert .dot{
+  width:9px;height:9px;border-radius:50%;
+  background:#3fcf7a;flex-shrink:0;
+  animation:bat 2s infinite;
+}
+@keyframes bat{0%,100%{opacity:1}50%{opacity:.25}}
+.badge-ouvert span{font-size:.8rem;color:#ccc;line-height:1.4}
+.badge-ouvert strong{color:#fff;display:block;font-size:.88rem}
+
+/* ─── SECTIONS ─── */
+section{padding:90px 6%}
+
+.etiq{
+  font-size:.72rem;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--or);margin-bottom:.8rem;
+}
+.titre{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.7rem,3.5vw,2.6rem);
+  line-height:1.2;margin-bottom:.9rem;
+}
+.sous{color:var(--gris);font-size:1rem;max-width:560px;line-height:1.78;margin-bottom:3rem}
+.ligne{width:40px;height:3px;background:var(--or);border-radius:2px;margin-bottom:1.8rem}
+
+/* ─── ACTIVITÉS ─── */
+#activites{background:#fff}
+
+.grille-act{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  gap:1.5rem;
+}
+.card-act{
+  background:var(--creme);
+  border-radius:var(--r);overflow:hidden;
+  border:1px solid #ece5d8;
+  transition:box-shadow .3s,transform .3s;
+}
+.card-act:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(0,0,0,.09)}
+.card-act img{width:100%;height:210px;object-fit:cover;display:block}
+.card-ph{
+  width:100%;height:210px;
+  background:#f0ebe1;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:10px;color:#c0b09a;
+}
+.card-body{padding:1.3rem 1.4rem 1.6rem}
+.pastille{
+  display:inline-block;
+  background:rgba(212,131,42,.12);
+  color:var(--or2);
+  font-size:.7rem;font-weight:600;
+  padding:3px 10px;border-radius:4px;
+  margin-bottom:.7rem;letter-spacing:.05em;text-transform:uppercase;
+}
+.card-body h3{font-family:'Playfair Display',serif;font-size:1.08rem;margin-bottom:.5rem;color:var(--noir)}
+.card-body p{font-size:.9rem;color:var(--gris);line-height:1.65}
+
+/* ─── POURQUOI ─── */
+#pourquoi{background:var(--creme)}
+
+.grille-why{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1.3rem;
+}
+.why-c{
+  background:#fff;border-radius:var(--r);
+  padding:1.7rem 1.4rem;
+  border:1px solid #ece5d8;
+  transition:border-color .3s,box-shadow .3s;
+}
+.why-c:hover{border-color:var(--or);box-shadow:0 6px 20px rgba(212,131,42,.1)}
+.why-ico{font-size:1.7rem;margin-bottom:1rem;display:block}
+.why-c h3{font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:.4rem}
+.why-c p{font-size:.88rem;color:var(--gris);line-height:1.65}
+
+/* ─── CONTACT ─── */
+#contact{background:var(--noir)}
+#contact .etiq{color:var(--or3)}
+#contact .titre{color:#fff}
+#contact .sous{color:#6a6050}
+
+.contact-grille{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+
+.infos{display:flex;flex-direction:column;gap:1rem}
+.info-b{
+  background:var(--brun);
+  border-radius:10px;padding:1.1rem 1.3rem;
+  display:flex;align-items:center;gap:1rem;
+  border:1px solid rgba(255,255,255,.06);
+  transition:border-color .2s;
+}
+.info-b:hover{border-color:rgba(212,131,42,.3)}
+.info-ico{
+  width:42px;height:42px;flex-shrink:0;
+  background:rgba(212,131,42,.13);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;
+}
+.info-b small{display:block;font-size:.73rem;color:#5a5040;margin-bottom:2px}
+.info-b strong{font-size:.97rem;color:#eee}
+.info-b a{color:var(--or3);text-decoration:none}
+.info-b a:hover{color:#fff}
+
+.carte-appel{
+  background:linear-gradient(135deg,var(--or2) 0%,var(--or3) 100%);
+  border-radius:var(--r);padding:2rem;
+  text-align:center;border:none;cursor:pointer;
+  width:100%;
+  transition:opacity .2s,transform .2s;
+}
+.carte-appel:hover{opacity:.9;transform:translateY(-2px)}
+.carte-appel .gros-ico{font-size:2.5rem;display:block;margin-bottom:.8rem}
+.carte-appel h3{font-family:'Playfair Display',serif;color:#fff;font-size:1.3rem;margin-bottom:.4rem}
+.carte-appel p{color:rgba(255,255,255,.75);font-size:.88rem;margin-bottom:1rem}
+.carte-appel .num{
+  display:block;font-family:'Playfair Display',serif;
+  font-size:2rem;color:#fff;font-weight:700;letter-spacing:.06em;
+}
+
+/* ─── FOOTER ─── */
+footer{
+  background:#0a0806;
+  border-top:1px solid rgba(255,255,255,.05);
+  text-align:center;padding:2.5rem 6%;
+}
+.f-logo{font-family:'Playfair Display',serif;font-size:1.25rem;color:#fff;margin-bottom:.6rem}
+footer p{font-size:.83rem;color:#4a4030;line-height:1.85}
+footer a{color:var(--or3);text-decoration:none}
+.f-bas{margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.04);font-size:.76rem;color:#302820}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:96px}
+  .hero-vis{display:none}
+  nav ul,.nav-tel{display:none}
+  .burger{display:flex}
+  .contact-grille{grid-template-columns:1fr;gap:2.5rem}
+}
+@media(max-width:560px){
+  .hero-btns{flex-direction:column;align-items:flex-start}
+  .hero-stats{gap:1.5rem}
+  section{padding:70px 5%}
+  .modale{padding:2rem 1.6rem}
+}
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#accueil" class="logo">
+    Abdul Climatisation
+    <em>Auto · Spécialiste Clim Véhicule</em>
+  </a>
+  <nav>
+    <ul>
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#activites">Nos activités</a></li>
+      <li><a href="#pourquoi">Pourquoi nous</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <button class="nav-tel" onclick="ouvrirModale()">☎ Appeler</button>
+  <button class="burger" id="burger" onclick="majMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- MENU MOBILE -->
+<div class="mob" id="mobMenu">
+  <a href="#accueil"   onclick="fermMenu()">Accueil</a>
+  <a href="#activites" onclick="fermMenu()">Nos activités</a>
+  <a href="#pourquoi"  onclick="fermMenu()">Pourquoi nous</a>
+  <a href="#contact"   onclick="fermMenu()">Contact</a>
+  <button class="mob-tel" onclick="fermMenu();ouvrirModale()">☎ Appeler maintenant</button>
+</div>
+
+<!-- MODALE NUMÉRO -->
+<div class="overlay" id="overlay" onclick="fermerModale(event)">
+  <div class="modale">
+    <div class="modale-ico">📞</div>
+    <h3>Abdul Climatisation Auto</h3>
+    <p>Appelez-nous directement — on répond rapidement</p>
+    <a href="tel:789213785" class="modale-num">78 921 37 85</a>
+    <button class="modale-close" onclick="document.getElementById('overlay').classList.remove('on')">Fermer</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="hero-txt">
+    <div class="hero-tag">Spécialiste climatisation véhicule</div>
+    <h1>Votre clim<br>ne refroidit plus ?<br><span>On s'en occupe.</span></h1>
+    <p>Diagnostic honnête, travail soigné, prix clairs. On intervient sur tous types de véhicules, le jour même.</p>
+    <div class="hero-btns">
+      <button class="btn-or" onclick="ouvrirModale()">☎ Nous appeler</button>
+      <a href="#activites" class="btn-ghost">Voir nos services →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>5+</strong><span>Ans d'expérience</span></div>
+      <div class="stat"><strong>500+</strong><span>Véhicules réparés</span></div>
+      <div class="stat"><strong>100%</strong><span>Clients satisfaits</span></div>
+    </div>
+  </div>
+
+  <div class="hero-vis">
+    <div class="hero-img-wrap">
+      <img src="hero.jpg" alt="Atelier Abdul Climatisation"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="hero-ph" style="display:none">
+        <span style="font-size:3.5rem">🔧</span>
+      </div>
+      <div class="badge-ouvert">
+        <div class="dot"></div>
+        <span><strong>Ouvert aujourd'hui</strong>8h00 – 19h00</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOS ACTIVITÉS -->
+<section id="activites">
+  <div class="etiq">Ce que nous faisons</div>
+  <h2 class="titre">Nos activités</h2>
+  <div class="ligne"></div>
+  <p class="sous">Toutes les interventions liées à la climatisation de votre véhicule, réalisées avec du matériel professionnel et des pièces de qualité.</p>
+
+  <div class="grille-act">
+
+    <div class="card-act">
+      <img src="clim1.jpg" alt="Recharge gaz"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="card-ph" style="display:none"><span style="font-size:2.5rem">❄️</span></div>
+      <div class="card-body">
+        <div class="pastille">Recharge</div>
+        <h3>Recharge de gaz réfrigérant</h3>
+        <p>Remplissage en gaz R134a ou R1234yf avec contrôle des pressions. Résultat immédiat et garanti.</p>
+      </div>
+    </div>
+
+    <div class="card-act">
+      <img src="clim2.jpg" alt="Diagnostic"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="card-ph" style="display:none"><span style="font-size:2.5rem">🔍</span></div>
+      <div class="card-body">
+        <div class="pastille">Diagnostic</div>
+        <h3>Diagnostic électronique</h3>
+        <p>Lecture des codes pannes, contrôle du compresseur et de l'évaporateur. On vous explique clairement.</p>
+      </div>
+    </div>
+
+    <div class="card-act">
+      <img src="clim3.jpg" alt="Réparation"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="card-ph" style="display:none"><span style="font-size:2.5rem">🔧</span></div>
+      <div class="card-body">
+        <div class="pastille">Réparation</div>
+        <h3>Réparation du compresseur</h3>
+        <p>Remplacement du compresseur, du détendeur ou des flexibles. Pièces garanties, travail soigné.</p>
+      </div>
+    </div>
+
+    <div class="card-act">
+      <img src="clim4.jpg" alt="Entretien"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="card-ph" style="display:none"><span style="font-size:2.5rem">🛠️</span></div>
+      <div class="card-body">
+        <div class="pastille">Entretien</div>
+        <h3>Entretien et désinfection</h3>
+        <p>Nettoyage de l'évaporateur, désinfection du circuit, changement du filtre habitacle. Air propre garanti.</p>
+      </div>
+    </div>
+
+    <div class="card-act">
+      <img src="clim5.jpg" alt="Détection fuite"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="card-ph" style="display:none"><span style="font-size:2.5rem">💧</span></div>
+      <div class="card-body">
+        <div class="pastille">Fuite</div>
+        <h3>Détection et réparation de fuite</h3>
+        <p>Localisation précise avec détecteur électronique ou UV. Réparation rapide et durable sur place.</p>
+      </div>
+    </div>
+
+    <div class="card-act">
+      <img src="clim6.jpg" alt="Toutes marques"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="card-ph" style="display:none"><span style="font-size:2.5rem">🚗</span></div>
+      <div class="card-body">
+        <div class="pastille">Toutes marques</div>
+        <h3>Toutes marques et modèles</h3>
+        <p>Renault, Peugeot, Toyota, Volkswagen, Hyundai, Mercedes… Peu importe votre véhicule, on intervient.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- POURQUOI NOUS -->
+<section id="pourquoi">
+  <div class="etiq">Nos atouts</div>
+  <h2 class="titre">Pourquoi choisir Abdul Climatisation ?</h2>
+  <div class="ligne"></div>
+  <p class="sous">Un service de proximité avec le sérieux d'un vrai professionnel. Voici ce qui fait la différence.</p>
+
+  <div class="grille-why">
+    <div class="why-c">
+      <span class="why-ico">⚡</span>
+      <h3>Intervention le jour même</h3>
+      <p>Pas de longue attente. Diagnostic rapide, réparation dans la journée si possible.</p>
+    </div>
+    <div class="why-c">
+      <span class="why-ico">💬</span>
+      <h3>Explication claire</h3>
+      <p>On vous explique le problème en termes simples avant de commencer. Pas de mauvaises surprises.</p>
+    </div>
+    <div class="why-c">
+      <span class="why-ico">💰</span>
+      <h3>Devis gratuit</h3>
+      <p>Le diagnostic et le devis sont gratuits. Vous décidez librement, sans pression.</p>
+    </div>
+    <div class="why-c">
+      <span class="why-ico">🔩</span>
+      <h3>Pièces de qualité</h3>
+      <p>On n'utilise pas de pièces bas de gamme. Chaque remplacement est fait pour durer longtemps.</p>
+    </div>
+    <div class="why-c">
+      <span class="why-ico">📋</span>
+      <h3>Travail garanti</h3>
+      <p>Chaque réparation effectuée dans notre atelier est garantie. Votre tranquillité d'esprit compte.</p>
+    </div>
+    <div class="why-c">
+      <span class="why-ico">🤝</span>
+      <h3>Relation de confiance</h3>
+      <p>Beaucoup de nos clients reviennent depuis des années. On travaille avec honnêteté, toujours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="etiq">Parlons-en</div>
+  <h2 class="titre">Contactez-nous</h2>
+  <div class="ligne"></div>
+  <p class="sous">Un problème avec votre climatisation ? Appelez-nous directement, on répond vite.</p>
+
+  <div class="contact-grille">
+    <div class="infos">
+      <div class="info-b">
+        <div class="info-ico">📞</div>
+        <div>
+          <small>Téléphone</small>
+          <strong><a href="tel:789213785" onclick="ouvrirModale();return false">78 921 37 85</a></strong>
+        </div>
+      </div>
+      <div class="info-b">
+        <div class="info-ico">📧</div>
+        <div>
+          <small>Email</small>
+          <strong><a href="mailto:mouliomsed@gmail.com">mouliomsed@gmail.com</a></strong>
+        </div>
+      </div>
+      <div class="info-b">
+        <div class="info-ico">📍</div>
+        <div>
+          <small>Adresse</small>
+          <strong>Ancien Piste VDN Mermoz</strong>
+        </div>
+      </div>
+      <div class="info-b">
+        <div class="info-ico">🕐</div>
+        <div>
+          <small>Horaires</small>
+          <strong>Lun – Sam : 8h00 – 19h00</strong>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <button class="carte-appel" onclick="ouvrirModale()">
+        <span class="gros-ico">📞</span>
+        <h3>Appelez-nous maintenant</h3>
+        <p>On répond rapidement et on vous donne un rendez-vous le jour même si possible</p>
+        <span class="num">78 921 37 85</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">Abdul Climatisation Auto</div>
+  <p>
+    📍 Ancien Piste VDN Mermoz<br>
+    ☎ <a href="tel:789213785">78 921 37 85</a>
+    &ensp;·&ensp;
+    ✉ <a href="mailto:mouliomsed@gmail.com">mouliomsed@gmail.com</a>
+  </p>
+  <div class="f-bas">© 2025 Abdul Climatisation Auto — Tous droits réservés</div>
+</footer>
+
+<script>
+function majMenu(){document.getElementById('mobMenu').classList.toggle('on')}
+function fermMenu(){document.getElementById('mobMenu').classList.remove('on')}
+document.addEventListener('click',function(e){
+  var m=document.getElementById('mobMenu');
+  var b=document.getElementById('burger');
+  if(!m.contains(e.target)&&!b.contains(e.target)) m.classList.remove('on');
+});
+function ouvrirModale(){document.getElementById('overlay').classList.add('on')}
+function fermerModale(e){if(e.target===e.currentTarget) document.getElementById('overlay').classList.remove('on')}
+document.addEventListener('keydown',function(e){if(e.key==='Escape') document.getElementById('overlay').classList.remove('on')});
+</script>
+
+</body>
+</html>
